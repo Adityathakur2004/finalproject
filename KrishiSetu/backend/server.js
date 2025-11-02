@@ -26,12 +26,10 @@ app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
 // Database connection
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/krishisetu', {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => console.log('MongoDB connected'))
-.catch(err => console.log(err));
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/krishisetu')
+  .then(() => console.log('MongoDB connected'))
+  .catch(err => console.log(err));
+// Note: removed deprecated mongoose options (useNewUrlParser, useUnifiedTopology).
 
 // Routes
 app.use('/api/auth', require('./routes/auth'));
